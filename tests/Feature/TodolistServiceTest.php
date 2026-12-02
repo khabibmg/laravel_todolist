@@ -56,5 +56,18 @@ class TodolistServiceTest extends TestCase
         
     }
 
+    public function testRemoveTodo()
+    {
+        $this->todolistService->saveTodo("1", "Eko");
+        $this->todolistService->saveTodo("2", "Kurniawan");
+        self::assertEquals(2, sizeof($this->todolistService->getTodo()));
+        $this->todolistService->removeTodo("3");
+        self::assertEquals(2, sizeof($this->todolistService->getTodo()));
+        $this->todolistService->removeTodo("1");
+        self::assertEquals(1, sizeof($this->todolistService->getTodo()));
+        $this->todolistService->removeTodo("2");
+        self::assertEquals(0, sizeof($this->todolistService->getTodo()));
+    }
+
     
 }
