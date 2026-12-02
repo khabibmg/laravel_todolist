@@ -31,4 +31,30 @@ class TodolistServiceTest extends TestCase
             self::assertEquals('Eko', $value['todo']);
         }
     }
+
+    public function testGetTodoListEmpety()
+    {
+        self::assertEquals([], $this->todolistService->getTodo());
+    }
+    public function testGetTodoListNotEmpety()
+    {
+        $expected = [
+            [
+                "id" => "1",
+                "todo" => "Eko"
+            ],
+            [
+                "id" => "2",
+                "todo" => "Kurniawan"
+            ]
+        ];
+
+        $this->todolistService->saveTodo("1","Eko");
+        $this->todolistService->saveTodo("2","Kurniawan");
+
+        self::assertEquals($expected, $this->todolistService->getTodo());
+        
+    }
+
+    
 }
