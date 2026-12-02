@@ -21,6 +21,6 @@ class TodolistServiceImpl implements TodolistService
 
     public function getTodo(): array
     {
-      return Session::get("todolist",[]);
+        return Session::get('todolist', []);
     }
 }
