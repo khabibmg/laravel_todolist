@@ -21,15 +21,14 @@ class TodolistServiceTest extends TestCase
         self::assertNotNull($this->todolistService);
     }
 
-    public function testSaveTodo()
+    public function test_save_todo()
     {
-        $this->todolistService->saveTodo("1", "Eko");
+        $this->todolistService->saveTodo('1', 'Eko');
 
-        $todolist = Session::get("todolist");
-        foreach ($todolist as $value)
-            {
-                self::assertEquals("1", $value['id']);
-                self::assertEquals("Eko", $value['todo']);
-            }
+        $todolist = Session::get('todolist');
+        foreach ($todolist as $value) {
+            self::assertEquals('1', $value['id']);
+            self::assertEquals('Eko', $value['todo']);
+        }
     }
 }
