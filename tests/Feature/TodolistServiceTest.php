@@ -32,41 +32,43 @@ class TodolistServiceTest extends TestCase
         }
     }
 
-    public function test_get_todo_list_empety()
+    public function testGetTodoListEmpety()
     {
         self::assertEquals([], $this->todolistService->getTodo());
     }
-
-    public function test_get_todo_list_not_empety()
+    public function testGetTodoListNotEmpety()
     {
         $expected = [
             [
-                'id' => '1',
-                'todo' => 'Eko',
+                "id" => "1",
+                "todo" => "Eko"
             ],
             [
-                'id' => '2',
-                'todo' => 'Kurniawan',
-            ],
+                "id" => "2",
+                "todo" => "Kurniawan"
+            ]
         ];
 
-        $this->todolistService->saveTodo('1', 'Eko');
-        $this->todolistService->saveTodo('2', 'Kurniawan');
+        $this->todolistService->saveTodo("1","Eko");
+        $this->todolistService->saveTodo("2","Kurniawan");
 
         self::assertEquals($expected, $this->todolistService->getTodo());
-
+        
     }
 
-    public function test_remove_todo()
+    public function testRemoveTodo()
     {
-        $this->todolistService->saveTodo('1', 'Eko');
-        $this->todolistService->saveTodo('2', 'Kurniawan');
-        self::assertEquals(2, count($this->todolistService->getTodo()));
-        $this->todolistService->removeTodo('3');
-        self::assertEquals(2, count($this->todolistService->getTodo()));
-        $this->todolistService->removeTodo('1');
-        self::assertEquals(1, count($this->todolistService->getTodo()));
-        $this->todolistService->removeTodo('2');
-        self::assertEquals(0, count($this->todolistService->getTodo()));
+        $this->todolistService->saveTodo("1", "Eko");
+        $this->todolistService->saveTodo("2", "Kurniawan");
+        
+        self::assertEquals(2, sizeof($this->todolistService->getTodo()));
+        $this->todolistService->removeTodo("3");
+        self::assertEquals(2, sizeof($this->todolistService->getTodo()));
+        $this->todolistService->removeTodo("1");
+        self::assertEquals(1, sizeof($this->todolistService->getTodo()));
+        $this->todolistService->removeTodo("2");
+        self::assertEquals(0, sizeof($this->todolistService->getTodo()));
     }
+
+    
 }
