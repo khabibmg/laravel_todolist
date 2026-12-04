@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class TodolistController extends Controller
 {
     private TodolistService $todolistService;
+
     public function __construct(TodolistService $todolistService)
     {
         $this->todolistService = $todolistService;
@@ -17,33 +18,38 @@ class TodolistController extends Controller
     public function todoList(Request $request)
     {
         $todolist = $this->todolistService->getTodo();
-        return response()->view("todolist.todolist",
-        [
-            "title" => "Todolist",
-            "todolist" => $todolist
-        ]);
+
+        return response()->view('todolist.todolist',
+            [
+                'title' => 'Todolist',
+                'todolist' => $todolist,
+            ]);
     }
+
     public function addTod(Request $request)
     {
-        //?
-        $todo = $request->input("todo");
+        // ?
+        $todo = $request->input('todo');
 
-        if(empty($todo))
-            {
-                $todolist = $this->todolistService->getTodo();
-                return response()->view("todolist.todolist",
+        if (empty($todo)) {
+            $todolist = $this->todolistService->getTodo();
+
+            return response()->view('todolist.todolist',
                 [
-                    "title" => "Todolist",
-                    "todolist" => $todolist,
-                    "error" => "Todo is required"
+                    'title' => 'Todolist',
+                    'todolist' => $todolist,
+                    'error' => 'Todo is required',
                 ]);
-            }
-            $this->todolistService->saveTodo(uniqid(), $todo);
-            return redirect()->action([TodolistController::class, 'todoList']);
+        }
+        $this->todolistService->saveTodo(uniqid(), $todo);
+
+        return redirect()->action([TodolistController::class, 'todoList']);
     }
-    public function removeTodo(Request $request, string $todoId):RedirectResponse
+
+    public function removeTodo(Request $request, string $todoId): RedirectResponse
     {
         $this->todolistService->removeTodo($todoId);
+
         return redirect()->action([TodolistController::class, 'todoList']);
     }
 }

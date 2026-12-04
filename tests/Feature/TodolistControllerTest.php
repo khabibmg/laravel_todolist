@@ -2,69 +2,65 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class TodolistControllerTest extends TestCase
 {
-    public function testTodolist()
+    public function test_todolist()
     {
         $this->withSession([
-            "user" => "kurir",
-            "todolist" => 
-            [
+            'user' => 'kurir',
+            'todolist' => [
                 [
-                    "id" => "1",
-                    "todo" => "Eko"
+                    'id' => '1',
+                    'todo' => 'Eko',
                 ],
                 [
-                    "id" => "2",
-                    "todo" => "Kurniawan"
-                ]
-                
-            ]
+                    'id' => '2',
+                    'todo' => 'Kurniawan',
+                ],
+
+            ],
         ])->get('/todolist')
-            ->assertSeeText("1")
-            ->assertSeeText("Eko")
-            ->assertSeeText("2")
-            ->assertSeeText("Kurniawan");
+            ->assertSeeText('1')
+            ->assertSeeText('Eko')
+            ->assertSeeText('2')
+            ->assertSeeText('Kurniawan');
     }
 
-    public function testAddTodoFiled()
+    public function test_add_todo_filed()
     {
         $this->withSession([
-            "user" => "kurir"
-        ])->post("/todolist",[])
-            ->assertSeeText("Todo is required");
-    }
-    
-    public function testAddTodoSucces()
-    {
-        $this->withSession([
-            "user" => "kurir"
-        ])->post("/todolist",[
-            "todo" => "Eko"
-        ])->assertRedirect("/todolist");
+            'user' => 'kurir',
+        ])->post('/todolist', [])
+            ->assertSeeText('Todo is required');
     }
 
-    public function testRemoveTodolist()
+    public function test_add_todo_succes()
     {
         $this->withSession([
-            "user" => "kurir",
-            "todolist" => 
-            [
+            'user' => 'kurir',
+        ])->post('/todolist', [
+            'todo' => 'Eko',
+        ])->assertRedirect('/todolist');
+    }
+
+    public function test_remove_todolist()
+    {
+        $this->withSession([
+            'user' => 'kurir',
+            'todolist' => [
                 [
-                    "id" => "1",
-                    "todo" => "Eko"
+                    'id' => '1',
+                    'todo' => 'Eko',
                 ],
                 [
-                    "id" => "2",
-                    "todo" => "Kurniawan"
-                ]
-                
-            ]
-        ])->post("/todolist/1/delete")
-            ->assertRedirect("/todolist");
+                    'id' => '2',
+                    'todo' => 'Kurniawan',
+                ],
+
+            ],
+        ])->post('/todolist/1/delete')
+            ->assertRedirect('/todolist');
     }
 }

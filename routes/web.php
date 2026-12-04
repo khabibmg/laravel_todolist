@@ -29,8 +29,7 @@ Route::controller(UserController::class)->group(function () {
 });
 
 Route::controller(TodolistController::class)
-    ->middleware([OnlyMemberMiddleware::class])->group(function()
-    {
+    ->middleware([OnlyMemberMiddleware::class])->group(function () {
         Route::get('/todolist', 'todoList');
         Route::post('/todolist', 'addTod');
         Route::post('/todolist/{id}/delete', 'removeTodo');
